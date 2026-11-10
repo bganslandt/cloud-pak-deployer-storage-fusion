@@ -50,7 +50,7 @@ cp4d:
   operators_project: cpd-operators
   ibm_cert_manager: False
   install_day0_patch: True
-  state: removed
+  state: installed
   cartridges:
   - name: cp-foundation
     scale: level_1
@@ -519,7 +519,7 @@ cp4d:
 
   - name: watsonx_data
     description: watsonx.data
-    state: installed
+    state: removed
     installation_options:
       enable_lite_milvus: true
       scaleConfig: small
@@ -570,7 +570,7 @@ cp4d:
 
   - name: ibm_wxd_openrag
     description: watsonx.data OpenRAG
-    state: installed
+    state: removed
 
   - name: watsonx_governance
     description: watsonx.governance
@@ -588,7 +588,7 @@ cp4d:
 
   - name: watsonx_orchestrate
     description: watsonx.orchestrate
-    state: removed
+    state: installed
     instances:
     - name: wxo-instance
       description: "watsonx Orchestrate instance"
