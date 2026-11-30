@@ -62,7 +62,7 @@ cp4d:
   - name: scheduler 
     state: removed
     
- - name: ibm_wxd_openrag
+  - name: ibm_wxd_openrag
     description: OpenRAG on watsonx.data premium
     state: installed
 
