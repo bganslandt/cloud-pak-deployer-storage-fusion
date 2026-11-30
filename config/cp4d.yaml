@@ -73,7 +73,9 @@ cp4d:
     - name: wxo-instance
       description: "watsonx Orchestrate instance"
     installation_options:
-      installMode: "agentic"  
+      installMode: "agentic"
+      docproc:
+        enabled: false
       watsonxAI:
         watsonxaiifm: false
         syomModels: []
@@ -110,7 +112,9 @@ cp4d:
     description: watsonx.orchestrate
     state: installed
     installation_options:
-      installMode: "agentic"  
+      installMode: "agentic"
+      docproc:
+        enabled: false
       watsonxAI:
         watsonxaiifm: false
         syomModels: []
