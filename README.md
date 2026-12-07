@@ -18,7 +18,7 @@ oc create secret generic cloud-pak-deployer-input -n cloud-pak-deployer --from-l
 ```
 3. Remove old config and run the Job:
 ```bash
-oc delete cm cloud-pak-deployer-input -n cloud-pak-deployer
+oc delete job cloud-pak-deployer -n cloud-pak-deployer
 oc create -f https://raw.githubusercontent.com/bganslandt/cloud-pak-deployer-storage-fusion/openrag-wxo-540/resources/job.yaml
 ```
 4. Logs can be followed with
