@@ -1,0 +1,45 @@
+cp4d:
+- project: aigov
+  openshift_cluster_name: "{{ env_id }}"
+  cp4d_version: 5.4.0
+  cp4d_patch_id: latest
+  cp4d_entitlement: 
+  - cpd-enterprise
+
+  cp4d_production_license: True
+  accept_licenses: True
+  db2u_limited_privileges: False
+  operators_project: aigov-operators
+  ibm_cert_manager: False
+  install_day0_patch: True
+  state: installed
+  cartridges:
+  - name: cp-foundation
+    scale: level_1
+    license_service:
+      threads_per_core: 2
+  
+  - name: lite
+
+  - name: scheduler 
+    state: removed
+    
+  - name: watsonx_orchestrate
+    description: watsonx.orchestrate
+    state: installed
+    installation_options:
+      installMode: "agentic"
+      watsonxAI:
+        watsonxaiifm: false
+        syomModels: []
+        ootbModels: []
+
+  - name: watsonx_governance
+      description: watsonx.governance
+      state: installed
+      installation_options:
+        installType: all
+        size: small
+        enableFactsheet: true
+        enableOpenpages: true
+        enableOpenscale: false

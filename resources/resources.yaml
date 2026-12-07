@@ -1,3 +1,10 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  creationTimestamp: null
+  name: cloud-pak-deployer
+---
 kind: ConfigMap
 apiVersion: v1
 metadata:
@@ -53,67 +60,3 @@ spec:
     requests:
       storage: 10Gi
 ---
-apiVersion: batch/v1
-kind: Job
-metadata:
-  labels:
-    app: cloud-pak-deployer
-  name: cloud-pak-deployer
-  namespace: cloud-pak-deployer
-spec:
-  parallelism: 1
-  completions: 1
-  backoffLimit: 1
-  template:
-    metadata:
-      name: cloud-pak-deployer
-      labels:
-        app: cloud-pak-deployer
-    spec:
-      containers:
-      - name: cloud-pak-deployer
-        image: quay.io/cloud-pak-deployer/cloud-pak-deployer:latest
-        imagePullPolicy: Always
-        terminationMessagePath: /dev/termination-log
-        terminationMessagePolicy: File
-        env:
-        - name: STATUS_DIR
-          value: /Data/cpd-status
-        - name: CP_ENTITLEMENT_KEY
-          valueFrom:
-            secretKeyRef:
-              name: cloud-pak-deployer-input
-              key: entitlement-key
-        - name: CPD_CONFIG_GIT_REPO
-          valueFrom:
-            configMapKeyRef:
-              name: cloud-pak-deployer-input
-              key: config-git-repo
-        - name: CPD_CONFIG_GIT_REF
-          valueFrom:
-            configMapKeyRef:
-              name: cloud-pak-deployer-input
-              key: config-git-ref
-              optional: true
-        - name: CPD_CONFIG_GIT_CONTEXT
-          valueFrom:
-            configMapKeyRef:
-              name: cloud-pak-deployer-input
-              key: config-git-context
-              optional: true
-        volumeMounts:
-        - name: status-volume
-          mountPath: /Data/cpd-status
-        command:
-          - /bin/bash
-          - -cx
-        args:
-          - /cloud-pak-deployer/cp-deploy.sh env apply -v
-      restartPolicy: Never
-      securityContext:
-        runAsUser: 0
-      serviceAccountName: cloud-pak-deployer-sa
-      volumes:
-      - name: status-volume
-        persistentVolumeClaim:
-          claimName: cloud-pak-deployer-status 

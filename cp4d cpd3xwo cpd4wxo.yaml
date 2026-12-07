@@ -1,0 +1,157 @@
+cp4d:
+- project: cpd2
+  openshift_cluster_name: "{{ env_id }}"
+  cp4d_version: 5.4.0
+  cp4d_patch_id: latest
+  cp4d_entitlement: 
+  - cpd-enterprise
+  # - cpd-standard
+  # - cognos-analytics
+  # - data-lineage
+  # - data-lineage-reserved
+  # - data-integration-unstructured-data
+  # - data-product-hub
+  # - datastage
+  # - datastage-plus
+  # - ikc-premium
+  # - ikc-standard
+  # - openpages
+  # - planning-analytics
+  # - product-master
+  # - speech-to-text
+  # - text-to-speech
+  # - watson-assistant
+  # - watson-discovery
+  # - watsonx-ai
+  # - watsonx-code-assistant
+  # - watsonx-code-assistant-ansible
+  # - watsonx-code-assistant-z
+  # - watsonx-data
+  # - watsonx-data-reserved
+  # - watsonx-data-premium
+  # - watsonx-data-premium-reserved
+  # - watsonx-dataintegration
+  # - watsonx-dataintegration-reserved
+  # - watsonx-dataintelligence
+  # - watsonx-dataintelligence-vpc
+  # - watsonx-dataintelligence-reserved
+  # - watsonx-dataintelligence-reserved-vpc
+  # - watsonx-dataintelligence-transition
+  # - watsonx-dataintelligence-transition-vpc
+  # - watsonx-dataintelligence-transition-reserved
+  # - watsonx-dataintelligence-transition-reserved-vpc
+  # - watsonx-gov-mm
+  # - watsonx-gov-rc
+  # #################################################################### - watsonx-orchestrate
+  # - watson-orchestrate-with-assistant
+  cp4d_production_license: True
+  accept_licenses: True
+  db2u_limited_privileges: False
+  operators_project: cpd2-operators
+  ibm_cert_manager: False
+  install_day0_patch: True
+  state: removed
+  cartridges:
+  - name: cp-foundation
+    scale: level_1
+    license_service:
+      threads_per_core: 2
+  
+  - name: lite
+
+  - name: scheduler 
+    state: removed
+    
+  - name: ibm_wxd_openrag
+    description: OpenRAG on watsonx.data premium
+    state: installed
+
+  - name: watsonx_orchestrate
+    description: watsonx.orchestrate
+    state: installed
+    instances:
+    - name: wxo-instance
+      description: "watsonx Orchestrate instance"
+    installation_options:
+      installMode: "agentic"
+      docproc:
+        enabled: false
+      watsonxAI:
+        watsonxaiifm: false
+        syomModels: []
+        ootbModels: []
+
+
+- project: cpd3xwo
+  openshift_cluster_name: "{{ env_id }}"
+  cp4d_version: 5.4.0
+  cp4d_patch_id: latest
+  cp4d_entitlement: 
+  # - cpd-enterprise
+  - watsonx-orchestrate
+  # - watson-orchestrate-with-assistant
+  cp4d_production_license: True
+  accept_licenses: True
+  db2u_limited_privileges: False
+  operators_project: cpd3wxo-operators
+  ibm_cert_manager: False
+  install_day0_patch: True
+  state: installed
+  cartridges:
+  - name: cp-foundation
+    scale: level_1
+    license_service:
+      threads_per_core: 2
+  
+  - name: lite
+
+  - name: scheduler 
+    state: removed
+    
+  - name: watsonx_orchestrate
+    description: watsonx.orchestrate
+    state: installed
+    installation_options:
+      installMode: "agentic"
+      docproc:
+        enabled: false
+      watsonxAI:
+        watsonxaiifm: false
+        syomModels: []
+        ootbModels: []
+
+- project: cpd4wxo
+  openshift_cluster_name: "{{ env_id }}"
+  cp4d_version: 5.4.0
+  cp4d_patch_id: latest
+  cp4d_entitlement: 
+  # - cpd-enterprise
+  - watsonx-orchestrate
+  # - watson-orchestrate-with-assistant
+  cp4d_production_license: True
+  accept_licenses: True
+  db2u_limited_privileges: False
+  operators_project: cpd4wxo-operators
+  ibm_cert_manager: False
+  install_day0_patch: True
+  state: installed
+  cartridges:
+  - name: cp-foundation
+    scale: level_1
+    license_service:
+      threads_per_core: 2
+  
+  - name: lite
+
+  - name: scheduler 
+    state: removed
+    
+  - name: watsonx_orchestrate
+    description: watsonx.orchestrate
+    state: installed
+    installation_options:
+      installMode: "agentic"
+      watsonxAI:
+        watsonxaiifm: false
+        syomModels: []
+        ootbModels: []

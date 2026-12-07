@@ -8,23 +8,20 @@ This repo has two purposes:
 
 ## Instructions
 
-1. Fork this repo if you want to change the configuration in /config. Make sure to update the [URL to the git repo](https://github.com/bganslandt/cloud-pak-deployer-storage-fusion/blob/openrag-wxo-540/resources/resources.yaml#L7) if doing so.
-2. If forked, update the configuration files in /config to match the wanted environment. See details in the cloud pak deployer instructions.
-3. Run the following commands to build cloud pak deployer
-```bash
-oc create -f https://raw.githubusercontent.com/bganslandt/cloud-pak-deployer-storage-fusion/openrag-wxo-540/resources/build.yaml
-```
-4. Add your entitlement key in a secret using the following command. You will need to insert your IBM entitlement registry key where indicated.
-```bash
-oc create secret generic cloud-pak-deployer-input -n cloud-pak-deployer --from-literal entitlement-key="<your entitlement key>"
-```
-5. Wait until the build from step 3 is finished. You can track it in the Builds/Builds section in the Openshift console.
-6. Run the following command to start the deployment job using the configuration from the `config` directory.
+1. Run the following commands to setup resources - ONCE, no Job - cloud pak deployer
 ```bash
 oc create -f https://raw.githubusercontent.com/bganslandt/cloud-pak-deployer-storage-fusion/openrag-wxo-540/resources/resources.yaml
 ```
-
-Logs can be followed with
+2. Add your entitlement key in a secret using the following command. You will need to insert your IBM entitlement registry key where indicated.
+```bash
+oc create secret generic cloud-pak-deployer-input -n cloud-pak-deployer --from-literal entitlement-key="<your entitlement key>"
+```
+3. Remove old config and run the Job:
+```bash
+oc delete cm cloud-pak-deployer-input -n cloud-pak-deployer
+oc create -f https://raw.githubusercontent.com/bganslandt/cloud-pak-deployer-storage-fusion/openrag-wxo-540/resources/job.yaml
+```
+4. Logs can be followed with
 ```bash
 oc logs -f -n cloud-pak-deployer job/cloud-pak-deployer
 ```
