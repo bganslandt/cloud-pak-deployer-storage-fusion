@@ -35,11 +35,11 @@ cp4d:
         ootbModels: []
 
   - name: watsonx_governance
-      description: watsonx.governance
-      state: installed
-      installation_options:
-        installType: all
-        size: small
-        enableFactsheet: true
-        enableOpenpages: true
-        enableOpenscale: false
+    description: watsonx.governance
+    state: installed
+    installation_options:
+      installType: all
+      size: small
+      enableFactsheet: true
+      enableOpenpages: true
+      enableOpenscale: false
