@@ -25,3 +25,8 @@ oc create -f https://raw.githubusercontent.com/bganslandt/cloud-pak-deployer-sto
 ```bash
 oc logs -f -n cloud-pak-deployer job/cloud-pak-deployer
 ```
+5. tail latest detailed log inside cpd pod
+```bash
+oc -n cloud-pak-deployer exec $(oc get po -n cloud-pak-deployer -oname | findstr "debug") -it -- /bin/bash
+cd /Data/cpd-status/log/ && echo '===> LOGS: ===' && ls -lArt && echo '==============' && tail -n 50 -f $(ls -Art | grep -v 'cloud-pak-deployer.log' | tail -1)
+```
