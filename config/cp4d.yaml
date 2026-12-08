@@ -23,7 +23,17 @@ cp4d:
 
   - name: scheduler 
     state: removed
-    
+
+  - name: watsonx_governance
+    description: watsonx.governance
+    state: installed
+    installation_options:
+      installType: all
+      size: small
+      enableFactsheet: false
+      enableOpenpages: true
+      enableOpenscale: false
+          
   - name: watsonx_orchestrate
     description: watsonx.orchestrate
     state: installed
@@ -33,13 +43,3 @@ cp4d:
         watsonxaiifm: false
         syomModels: []
         ootbModels: []
-
-  - name: watsonx_governance
-    description: watsonx.governance
-    state: installed
-    installation_options:
-      installType: all
-      size: small
-      enableFactsheet: true
-      enableOpenpages: true
-      enableOpenscale: false
