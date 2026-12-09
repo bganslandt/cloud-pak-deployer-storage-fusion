@@ -26,14 +26,14 @@ cp4d:
 
   - name: watsonx_governance
     description: watsonx.governance
-    state: installed
+    state: removed
     installation_options:
       installType: all
       size: small
       enableFactsheet: false
       enableOpenpages: true
       enableOpenscale: false
-          
+
   - name: watsonx_orchestrate
     description: watsonx.orchestrate
     state: installed
