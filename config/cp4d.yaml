@@ -4,7 +4,7 @@ cp4d:
   cp4d_version: 5.4.0
   cp4d_patch_id: latest
   cp4d_entitlement: 
-  - cpd-enterprise
+  - watsonx-orchestrate
 
   cp4d_production_license: True
   accept_licenses: True
@@ -31,7 +31,12 @@ cp4d:
   cp4d_version: 5.4.0
   cp4d_patch_id: latest
   cp4d_entitlement: 
-  - cpd-enterprise
+  # OBS: 261210 cpd-enterprise does NOT provide wxo entitlement but adds addonidspark, which causes the milvus operator to fail. 
+  # This makes wxo install timeout after 2h and fail. It may work to also add addonidwatsonxdatapremium and/or addonidwatsonxdata
+  # otherwise remove cpd-enterprise
+  - watsonx-orchestrate
+  - watsonx-gov-mm
+  - watsonx-gov-rc
 
   cp4d_production_license: True
   accept_licenses: True
@@ -53,7 +58,7 @@ cp4d:
 
   - name: watsonx_governance
     description: watsonx.governance
-    state: removed
+    state: installed
     installation_options:
       installType: all
       size: small
