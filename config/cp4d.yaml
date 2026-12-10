@@ -13,6 +13,18 @@ cp4d:
   ibm_cert_manager: False
   install_day0_patch: True
   state: removed
+  
+  cartridges:
+  - name: cp-foundation
+    scale: level_1
+    license_service:
+      threads_per_core: 2
+  
+  - name: lite
+
+  - name: scheduler 
+    state: removed
+
 
 - project: aigov2
   openshift_cluster_name: "{{ env_id }}"
