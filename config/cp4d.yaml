@@ -12,6 +12,21 @@ cp4d:
   operators_project: aigov-operators
   ibm_cert_manager: False
   install_day0_patch: True
+  state: removed
+
+- project: aigov2
+  openshift_cluster_name: "{{ env_id }}"
+  cp4d_version: 5.4.0
+  cp4d_patch_id: latest
+  cp4d_entitlement: 
+  - cpd-enterprise
+
+  cp4d_production_license: True
+  accept_licenses: True
+  db2u_limited_privileges: False
+  operators_project: aigov2-operators
+  ibm_cert_manager: False
+  install_day0_patch: True
   state: installed
   cartridges:
   - name: cp-foundation
