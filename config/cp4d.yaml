@@ -62,6 +62,7 @@ cp4d:
     installation_options:
       installType: all
       size: small
+      openpagesInstanceCR: "opcr"
       enableFactsheet: false
       enableOpenpages: true
       enableOpenscale: false

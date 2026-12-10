@@ -30,3 +30,24 @@ oc logs -f -n cloud-pak-deployer job/cloud-pak-deployer
 oc -n cloud-pak-deployer exec $(oc get po -n cloud-pak-deployer -oname | findstr "debug") -it -- /bin/bash
 cd /Data/cpd-status/log/ && echo '===> LOGS: ===' && ls -lArt && echo '==============' && tail -n 50 -f $(ls -Art | grep -v 'cloud-pak-deployer.log' | tail -1)
 ```
+
+# Related commands:
+
+1. list licensed components
+```bash
+oc get cm cpd-applied-entitlements -o json
+oc get ibmlicensingdefinition
+```
+
+2. delete a specific entitlement, e.g. addonidspark
+```bash
+oc delete ibmlicensingdefinition addonidspark -n aigov2
+```
+
+
+3. see what is waiting
+```bash
+oc get wo -n aigov2
+oc get wo wo -n aigov2 -o jsonpath='{.status.progressMessage}{"\n"}{.status.deployingStatus.status}{"\n"}'
+oc get wo wo -n aigov2 -o jsonpath='{.status.componentStatus.unverifiedComponents}'
+```
